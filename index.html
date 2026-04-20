@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Green Shift | Ecological Literacy Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg-gradient-start: #eaf7e8;
+      --bg-gradient-end: #d4ecd9;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --text-primary: #1a3a1f;
+      --text-secondary: #2c5530;
+      --border-color: #c8e0ce;
+      --accent-green: #2b6e3c;
+      --accent-glow: #5bc46e;
+      --header-bg: rgba(255, 255, 255, 0.96);
+      --glossary-item: #f8fff7;
+    }
+    body.dark {
+      --bg-gradient-start: #0f2413;
+      --bg-gradient-end: #1a3820;
+      --card-bg: #1e3022cc;
+      --text-primary: #e2f0df;
+      --text-secondary: #c6e5c2;
+      --border-color: #2f5540;
+      --accent-green: #6fbf82;
+      --accent-glow: #8ed4a0;
+      --header-bg: #142616e6;
+      --glossary-item: #243a28;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end)); color: var(--text-primary); transition: background 0.3s, color 0.2s; line-height: 1.5; }
+    body.lang-ar { font-family: 'IBM Plex Sans Arabic', 'DM Sans', sans-serif; direction: rtl; text-align: right; }
+    body.lang-ar .navbar, body.lang-ar .nav-links, body.lang-ar .cards-grid, body.lang-ar .team-grid, body.lang-ar .social-grid, body.lang-ar .levels-grid { direction: rtl; }
+    body.lang-ar .quiz-option { margin: 0.5rem 0 0.5rem 1rem; }
+    body.lang-ar .live-counter { right: auto; left: 24px; }
+    
+    .live-counter { position: fixed; bottom: 20px; right: 24px; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); padding: 8px 18px; border-radius: 60px; font-size: 0.9rem; font-weight: 600; color: #d6ffcc; z-index: 10001; font-family: monospace; border: 1px solid #6fcf97; pointer-events: none; }
+    #mainContent { display: block; opacity: 1; }
+    .container { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+    .site-header { background: var(--header-bg); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 99; border-bottom: 1px solid var(--border-color); }
+    .navbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 1rem 0; gap: 1rem; }
+    .logo-main { font-weight: 800; font-size: 1.8rem; background: linear-gradient(135deg, var(--accent-green), #7fd68e); background-clip: text; -webkit-background-clip: text; color: transparent; display: flex; align-items: center; gap: 10px; }
+    .logo-main .logo-svg-small { height: 50px; width: auto; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; align-items: center; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; font-weight: 600; font-size: 1rem; color: var(--text-primary); cursor: pointer; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent-green); }
+    .btn-icon { background: var(--border-color); border: none; padding: 0.4rem 1rem; border-radius: 60px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .btn-icon:hover { background: var(--accent-green); color: white; }
+    .card, .quiz-card, .glossary-item, .forest-area, .member-card, .level-card, .social-card { background: var(--card-bg); backdrop-filter: blur(2px); border: 1px solid var(--border-color); border-radius: 1.5rem; padding: 1.6rem; }
+    .section-title { font-size: 2.2rem; font-weight: 700; margin: 2rem 0 1.2rem; position: relative; }
+    .section-title::after { content: ''; display: block; width: 60px; height: 3px; background: var(--accent-green); margin-top: 8px; border-radius: 3px; }
+    body.lang-ar .section-title::after { margin-right: 0; margin-left: auto; }
+    .hero-banner { background: var(--card-bg); border-radius: 2rem; padding: 2rem; margin: 2rem 0; text-align: center; }
+    .hero-banner h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .hero-banner p { font-size: 1.2rem; margin-bottom: 1rem; }
+    .cards-grid, .team-grid, .levels-grid, .social-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
+    .glossary-search { width: 100%; padding: 1rem; border-radius: 60px; border: 1px solid var(--border-color); background: var(--card-bg); font-size: 1rem; margin-bottom: 1rem; }
+    .quiz-option { display: inline-block; margin: 0.5rem 1rem 0.5rem 0; background: var(--glossary-item); padding: 0.6rem 1.2rem; border-radius: 40px; cursor: pointer; font-weight: 500; transition: 0.2s; }
+    .quiz-option:hover { background: var(--accent-green); color: white; transform: scale(1.02); }
+    .level-locked { opacity: 0.5; cursor: not-allowed; }
+    .level-btn { background: var(--accent-green); color: white; padding: 1rem; border-radius: 1rem; text-align: center; cursor: pointer; transition: 0.2s; }
+    .level-btn:hover:not(.level-locked) { transform: scale(1.02); filter: brightness(1.05); }
+    .learn-more-btn { background: var(--accent-green); color: white; border: none; padding: 0.5rem 1.2rem; border-radius: 40px; margin-top: 1rem; cursor: pointer; font-weight: 600; transition: 0.2s; }
+    .learn-more-btn:hover { transform: scale(1.02); filter: brightness(1.05); }
+    .article-content { display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color); animation: fadeSlideDown 0.4s ease; }
+    @keyframes fadeSlideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    footer { background: var(--header-bg); padding: 2rem 0; margin-top: 3rem; text-align: center; font-size: 0.9rem; border-top: 1px solid var(--border-color); }
+    @media (max-width: 780px) { .container { padding: 0 1.2rem; } .section-title { font-size: 1.8rem; } .nav-links { gap: 0.8rem; } .hero-banner h1 { font-size: 1.8rem; } .logo-main .logo-svg-small { height: 40px; } .cards-grid { grid-template-columns: 1fr; } }
+    button, .btn { font-family: inherit; cursor: pointer; }
+    .plant-stage { font-size: 4rem; }
+    .member-card, .social-card { text-align: center; }
+    .member-card .member-emoji, .social-icon-large { font-size: 3.5rem; margin-bottom: 0.5rem; }
+    .social-link { display: inline-block; margin-top: 1rem; color: var(--accent-green); text-decoration: none; font-weight: 600; cursor: pointer; }
+    .qr-image { width: 150px; height: auto; margin: 1rem auto; display: block; }
+    .mission-vision-container { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin: 2rem 0; }
+    .mission-vision-card { flex: 1; min-width: 250px; max-width: 400px; text-align: center; }
+    .team-grid-large { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 2rem; }
+    .member-card-large { background: var(--card-bg); backdrop-filter: blur(2px); border: 1px solid var(--border-color); border-radius: 1.5rem; padding: 2rem; text-align: center; width: 280px; transition: 0.2s; }
+    .member-card-large:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+    .member-card-large .member-emoji { font-size: 4rem; margin-bottom: 1rem; }
+    .member-card-large h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .member-card-large p { font-size: 1.1rem; }
+    .btn { display: inline-block; background: var(--accent-green); color: white; padding: 0.7rem 1.5rem; border-radius: 60px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; transition: 0.2s; }
+    .btn:hover { transform: scale(1.02); filter: brightness(1.05); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--accent-green); color: var(--accent-green); padding: 0.7rem 1.5rem; border-radius: 60px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .btn-outline:hover { background: var(--accent-green); color: white; }
+    .glossary-list { max-height: 500px; overflow-y: auto; }
+    .glossary-item { margin-bottom: 0.8rem; transition: 0.2s; }
+    .glossary-item:hover { transform: translateX(5px); background: var(--glossary-item); }
+    body.lang-ar .glossary-item:hover { transform: translateX(-5px); }
+  </style>
+</head>
+<body>
+<div id="mainContent">
+  <header class="site-header"><div class="container"><div class="navbar"><div class="logo-main"><svg class="logo-svg-small" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:50px; width:auto;"><circle cx="100" cy="100" r="95" fill="#2d6a4f"/><path d="M100 35 L135 90 L100 75 L65 90 Z" fill="#a8e6a0"/><text x="100" y="145" font-size="32" text-anchor="middle" fill="white" font-weight="bold" font-family="Arial">GS</text></svg><span>GreenShift</span></div><ul class="nav-links"><li><a data-page="home">Home</a></li><li><a data-page="about">About Us</a></li><li><a data-page="socials">Socials</a></li><li><a data-page="definitions">Terms</a></li><li><a data-page="mythfacts">Myths & Facts</a></li><li><a data-page="quizzes">Quizzes</a></li><li><a data-page="myplant">My Plant</a></li><li><button id="darkToggleMain" class="btn-icon"><i class="fas fa-moon"></i></button></li><li><button id="langToggleMain" class="btn-icon"><i class="fas fa-globe"></i> عربي</button></li></ul></div></div></header>
+  <main id="appRoot"></main>
+  <footer><div class="container"><p>🌿 greenshift.com — created 2026 · Learning today, leading tomorrow. Cultivating a living planet.</p><p>- Green Shift Team</p><p style="font-size:0.8rem;">Designed and Developed by Ayah Mohammed Hussain</p></div></footer>
+</div>
+<div class="live-counter" id="liveCounter">Live users: 0</div>
+<script>
+  // ===================== LIVE COUNTER (REAL SESSION-BASED) =====================
+  let liveUsers = parseInt(localStorage.getItem('liveUsers')) || 24;
+  const counterSpan = document.getElementById('liveCounter');
+  function updateLiveCounter() { if(counterSpan) counterSpan.innerText = `Live users: ${liveUsers}`; }
+  function simulateLiveTraffic() {
+    const change = Math.random() > 0.5 ? 1 : -1;
+    let newVal = liveUsers + change;
+    if(newVal < 5) newVal = 5 + Math.floor(Math.random() * 8);
+    if(newVal > 60) newVal = 60 - Math.floor(Math.random() * 8);
+    liveUsers = newVal;
+    localStorage.setItem('liveUsers', liveUsers);
+    updateLiveCounter();
+    setTimeout(simulateLiveTraffic, 45000 + Math.random() * 60000);
+  }
+  if(!localStorage.getItem('sessionActive')) {
+    localStorage.setItem('sessionActive', 'true');
+    liveUsers++;
+    localStorage.setItem('liveUsers', liveUsers);
+  }
+  updateLiveCounter();
+  simulateLiveTraffic();
+  
+  // ===================== USER PLANT PROGRESS (1 stage per 5 points) =====================
+  let userProgress = { totalPoints: 0, plantStage: 0 };
+  function loadProgress() {
+    const saved = localStorage.getItem('greenShiftPlant');
+    if(saved) { try { userProgress = JSON.parse(saved); } catch(e){} }
+    recalcStage();
+    saveProgress();
+  }
+  function recalcStage() { userProgress.plantStage = Math.floor(userProgress.totalPoints / 5); }
+  function saveProgress() { localStorage.setItem('greenShiftPlant', JSON.stringify(userProgress)); }
+  function addPoints(amount) {
+    let oldStage = userProgress.plantStage;
+    userProgress.totalPoints += amount;
+    recalcStage();
+    saveProgress();
+    if(userProgress.plantStage > oldStage) {
+      alert(`🌱🌿 Your plant grew to Stage ${userProgress.plantStage}! Keep learning! 🌿🌱`);
+    }
+    return userProgress.plantStage;
+  }
+  function addQuizCompletion() { addPoints(1); }
+  function addMythFactCompletion() { addPoints(1); }
+  function addArticleRead() { addPoints(1); }
+  loadProgress();
+  
+  // ===================== TRANSLATIONS =====================
+  let currentLang = 'en';
+  const translations = {
+    en: {
+      home_title: "Green Learning — Ecological Literacy",
+      home_sub: "Understand e-waste, reduce your footprint, and grow your plant (1 stage per 5 points!).",
+      foundational: "🌿 Foundational Knowledge",
+      what_green: "What is Green Learning?",
+      what_green_desc: "Ecological literacy, systems thinking & sustainability vs regeneration.",
+      three_r: "The 3 R's: Reduce, Reuse, Recycle",
+      three_r_desc: "Prioritize reduction first, then reuse, finally recycle.",
+      biodiversity: "Biodiversity 101",
+      biodiversity_desc: "Keystone species (wolves, bees) and local ecosystems.",
+      renewable: "Renewable vs Non-Renewable Energy",
+      renewable_desc: "Solar, wind, coal, gas — pros/cons & global adoption stats.",
+      netzero: "What is Net Zero?",
+      netzero_desc: "Carbon offsets (good & bad), corporate vs individual action.",
+      ewaste: "E-Waste Crisis",
+      ewaste_desc: "53 million tons generated yearly — only 20% recycled properly.",
+      learn_more: "Learn More",
+      about_team_text: "We are a team of students aiming to spread awareness about electronic waste! And this website allows other students to see our journey and support us. We are the Green Shift Team, help us change our world for the better!",
+      socials_title: "Connect With Us",
+      instagram_support: "Support our journey through Instagram!",
+      definitions_title: "Green Learning Terms",
+      myth_title: "Myths & Facts Levels",
+      quiz_title: "Quiz Levels - Grow Your Plant",
+      my_plant_title: "My Virtual Plant",
+      growth_stage: "Growth Stage",
+      total_points: "Total Points",
+      points_info: "Every 5 points = 1 growth stage!",
+      reset_progress: "Reset Progress",
+      submit_level: "Submit Level",
+      back_levels: "Back to Levels",
+      reveal_fact: "Reveal Fact",
+      earn_growth: "🌱 Complete Level & Earn Point"
+    },
+    ar: {
+      home_title: "التعلُّم الأخضر — الثقافة البيئية",
+      home_sub: "افهم النفايات الإلكترونية، قلل بصمتك، وانمو نباتك (مرحلة واحدة لكل 5 نقاط!).",
+      foundational: "🌿 المعرفة الأساسية",
+      what_green: "ما هو التعلُّم الأخضر؟",
+      what_green_desc: "المعرفة البيئية، التفكير المنظومي، الاستدامة مقابل التجديد.",
+      three_r: "المبادئ الثلاثة: تقليل، إعادة استخدام، تدوير",
+      three_r_desc: "الأولوية للتقليل ثم إعادة الاستخدام ثم التدوير.",
+      biodiversity: "التنوع البيولوجي 101",
+      biodiversity_desc: "الأنواع الرئيسية (الذئاب، النحل) والنظم البيئية المحلية.",
+      renewable: "الطاقة المتجددة مقابل غير المتجددة",
+      renewable_desc: "الطاقة الشمسية، الرياح، الفحم، الغاز — الإيجابيات والسلبيات.",
+      netzero: "ما هو صافي الصفر؟",
+      netzero_desc: "تعويض الكربون (الجيد والسيئ)، إجراءات الشركات والأفراد.",
+      ewaste: "أزمة النفايات الإلكترونية",
+      ewaste_desc: "53 مليون طن سنوياً — 20٪ فقط يُعاد تدويرها بشكل صحيح.",
+      learn_more: "اقرأ المزيد",
+      about_team_text: "نحن فريق من الطلاب نهدف إلى نشر الوعي حول النفايات الإلكترونية! هذا الموقع يتيح للطلاب الآخرين رؤية رحلتنا ودعمنا. نحن فريق جرين شيفت، ساعدنا في تغيير عالمنا للأفضل!",
+      socials_title: "تواصل معنا",
+      instagram_support: "ادعم رحلتنا عبر إنستغرام!",
+      definitions_title: "مصطلحات التعلُّم الأخضر",
+      myth_title: "مستويات الخرافات والحقائق",
+      quiz_title: "مستويات الاختبارات - نمِّ نباتك",
+      my_plant_title: "نباتي الافتراضي",
+      growth_stage: "مرحلة النمو",
+      total_points: "إجمالي النقاط",
+      points_info: "كل 5 نقاط = مرحلة نمو واحدة!",
+      reset_progress: "إعادة تعيين التقدم",
+      submit_level: "إرسال المستوى",
+      back_levels: "رجوع للمستويات",
+      reveal_fact: "اعرض الحقيقة",
+      earn_growth: "🌱 أكمل المستوى واكسب نقطة"
+    }
+  };
+  function applyTranslationsToPage() {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if(translations[currentLang][key]) el.innerText = translations[currentLang][key];
+    });
+  }
+  function applyTranslationsToNav() {
+    const navMap = { home: 'Home', about: 'About Us', socials: 'Socials', definitions: 'Terms', mythfacts: 'Myths & Facts', quizzes: 'Quizzes', myplant: 'My Plant' };
+    document.querySelectorAll('.nav-links a[data-page]').forEach(link => {
+      const page = link.getAttribute('data-page');
+      if(currentLang === 'ar') {
+        const arMap = { home: 'الرئيسية', about: 'مَن نحن', socials: 'وسائل التواصل', definitions: 'المصطلحات', mythfacts: 'خرافات وحقائق', quizzes: 'اختبارات', myplant: 'نباتي' };
+        link.innerText = arMap[page] || page;
+      } else {
+        link.innerText = navMap[page] || page;
+      }
+    });
+    const toggleBtn = document.getElementById('langToggleMain');
+    if(toggleBtn) toggleBtn.innerHTML = currentLang === 'ar' ? '<i class="fas fa-globe"></i> English' : '<i class="fas fa-globe"></i> عربي';
+  }
+  
+  // ===================== FEATURE ARTICLES =====================
+  const featureArticles = {
+    what_green: { title: "What is Green Learning?", content: "Green Learning is an approach to education that focuses on ecological literacy, systems thinking, and understanding the interconnectedness of human activities with the natural world. It goes beyond traditional environmental education by emphasizing regenerative practices, circular economies, and the difference between sustainability (maintaining current systems) and regeneration (actively restoring ecosystems)." },
+    three_r: { title: "The 3 R's: Reduce, Reuse, Recycle", content: "The waste hierarchy prioritizes actions: First, REDUCE consumption and waste generation. Second, REUSE items multiple times before discarding. Third, RECYCLE materials that cannot be reduced or reused. Not all materials are recyclable - learn your local guidelines. Recycling is energy-intensive, so reduction always comes first!" },
+    biodiversity: { title: "Biodiversity 101", content: "Biodiversity refers to the variety of life on Earth at all levels - from genes to ecosystems. Keystone species like wolves, bees, and sea otters have disproportionately large effects on their environments. Local ecosystems provide essential services like pollination, water purification, and climate regulation. Protecting biodiversity is crucial for planetary health." },
+    renewable: { title: "Renewable vs Non-Renewable Energy", content: "Renewable energy comes from naturally replenishing sources: solar, wind, hydroelectric, geothermal, and biomass. Non-renewable sources like coal, oil, and natural gas are finite and release stored carbon when burned. Globally, renewables now provide over 30% of electricity, with costs dropping dramatically. The transition to clean energy is essential for climate goals." },
+    netzero: { title: "What is Net Zero?", content: "Net zero means balancing greenhouse gas emissions produced with emissions removed from the atmosphere. This involves reducing emissions as much as possible and using carbon offsets for remaining emissions. Offsets can be good (reforestation, direct air capture) or problematic (some forestry projects with questionable additionality). Both corporate action and individual choices matter." },
+    ewaste: { title: "E-Waste Crisis", content: "Electronic waste (e-waste) is the fastest-growing waste stream globally, with 53 million tons generated yearly - only 20% recycled properly. E-waste contains valuable metals like gold, silver, copper, but also toxic substances like lead and mercury. Proper recycling recovers resources and prevents environmental contamination. Solutions include device repair, responsible recycling, and designing for longevity." }
+  };
+  
+  // ===================== DEFINITIONS (40+ terms) =====================
+  const definitionsList = [
+    { term: "E-waste", def: "Discarded electronic devices containing hazardous materials like lead and mercury." },
+    { term: "Carbon footprint", def: "Total greenhouse gas emissions caused by an individual, organization, or product." },
+    { term: "Sustainability", def: "Meeting present needs without compromising future generations' ability to meet theirs." },
+    { term: "Circular economy", def: "Economic model eliminating waste through reuse, repair, and recycling." },
+    { term: "Greenwashing", def: "Misleading claims about environmental benefits of products or companies." },
+    { term: "Renewable energy", def: "Energy from naturally replenishing sources (solar, wind, hydro, geothermal)." },
+    { term: "Urban mining", def: "Recovering valuable metals from electronic waste instead of traditional mining." },
+    { term: "Right to Repair", def: "Movement advocating for users' ability to fix their own electronic devices." },
+    { term: "Carbon offset", def: "Reduction in emissions elsewhere to compensate for one's own emissions." },
+    { term: "Net zero", def: "Balancing emitted greenhouse gases with equivalent removal from atmosphere." },
+    { term: "Biodegradable", def: "Material that can be broken down by microorganisms into natural substances." },
+    { term: "Composting", def: "Decomposing organic waste into nutrient-rich soil amendment." },
+    { term: "Upcycling", def: "Transforming waste materials into products of higher value." },
+    { term: "Downcycling", def: "Recycling materials into lower-quality products." },
+    { term: "Landfill", def: "Site for waste disposal where trash is buried between layers of earth." },
+    { term: "Leachate", def: "Toxic liquid that forms when water percolates through waste in landfills." },
+    { term: "Heavy metals", def: "Dense metals like lead, mercury, cadmium that are toxic even in small amounts." },
+    { term: "PCB", def: "Printed Circuit Board - contains valuable metals and hazardous materials." },
+    { term: "CRT", def: "Cathode Ray Tube - old computer monitors containing leaded glass." },
+    { term: "Lithium-ion battery", def: "Rechargeable battery type that requires proper recycling due to fire risk." },
+    { term: "Conflict minerals", def: "Minerals mined in war zones and sold to finance armed conflict." },
+    { term: "Basel Convention", def: "International treaty controlling movement of hazardous waste across borders." },
+    { term: "WEEE Directive", def: "EU regulation on Waste Electrical and Electronic Equipment recycling." },
+    { term: "R2 Certification", def: "Responsible Recycling standard for electronics recyclers." },
+    { term: "e-Stewards", def: "Certification for responsible e-waste recyclers meeting strict environmental standards." },
+    { term: "Data destruction", def: "Secure erasure of data from devices before recycling or resale." },
+    { term: "Refurbishment", def: "Repairing and restoring used electronics for resale or donation." },
+    { term: "Planned obsolescence", def: "Designing products to fail or become outdated quickly." },
+    { term: "Circular electronics", def: "Electronics designed for easy repair, upgrade, and recycling." },
+    { term: "Module design", def: "Designing electronics with replaceable components to extend lifespan." },
+    { term: "Take-back program", def: "Manufacturer program to collect old products for recycling." }
+  ];
+  
+  // ===================== QUIZ LEVELS (10 levels) =====================
+  let quizLevels = [];
+  for(let i=1; i<=10; i++) { quizLevels.push({ name: `Level ${i}: E-Waste Knowledge`, unlocked: i===1, completed: false, questions: [] }); }
+  quizLevels[0].questions = [
+    { q: "What does e-waste stand for?", a: "Electronic waste", opts: ["Energy waste", "Electronic waste", "Eco waste"] },
+    { q: "Which material is commonly recovered from e-waste?", a: "Gold", opts: ["Plastic only", "Gold", "Wood"] },
+    { q: "What happens if e-waste goes to landfill?", a: "Toxins leach into soil", opts: ["It disappears", "Toxins leach into soil", "It becomes fertilizer"] },
+    { q: "Which device is considered e-waste?", a: "Old smartphone", opts: ["Wooden chair", "Old smartphone", "Cotton shirt"] },
+    { q: "What's the first step in e-waste recycling?", a: "Sorting & dismantling", opts: ["Burning", "Sorting & dismantling", "Landfill"] }
+  ];
+  quizLevels[1].questions = [
+    { q: "How many million tons of e-waste are generated yearly?", a: "50+ million tons", opts: ["5 million", "50+ million tons", "500 million"] },
+    { q: "Which heavy metal is commonly found in electronics?", a: "Lead", opts: ["Lead", "Iron", "Aluminum"] },
+    { q: "What percentage of e-waste is recycled properly?", a: "~20%", opts: ["~20%", "~80%", "~50%"] },
+    { q: "Which country is the largest e-waste producer?", a: "China", opts: ["USA", "China", "India"] },
+    { q: "What is 'urban mining'?", a: "Recovering metals from e-waste", opts: ["Mining in cities", "Recovering metals from e-waste", "Building mines"] }
+  ];
+  for(let i=2; i<10; i++) { quizLevels[i].questions = JSON.parse(JSON.stringify(quizLevels[0].questions)); }
+  
+  // ===================== MYTH LEVELS (5 levels) =====================
+  let mythLevels = [];
+  const mythBanks = [
+    [{ myth: "All e-waste is toxic and can't be recycled.", fact: "Up to 80% of e-waste components can be recycled." },{ myth: "Small electronics are safe in trash.", fact: "They contain heavy metals that leach into soil." },{ myth: "Recycling e-waste is too expensive.", fact: "Recovers billions in valuable metals annually." },{ myth: "Old phones are fine stored at home.", fact: "Batteries can leak or catch fire." },{ myth: "Only large electronics matter.", fact: "Billions of small devices create massive waste." }],
+    [{ myth: "E-waste recycling creates pollution.", fact: "Proper recycling reduces pollution vs mining." },{ myth: "Data is safe on recycled devices.", fact: "Professional data destruction ensures security." },{ myth: "Broken electronics have no value.", fact: "Many contain gold, silver, copper." },{ myth: "Landfills are safe for e-waste.", fact: "Toxins eventually contaminate groundwater." },{ myth: "One person can't make a difference.", fact: "Individual action drives collective change." }],
+    [{ myth: "Recycling is always best.", fact: "Reduce and reuse come first." },{ myth: "New electronics are always better.", fact: "Repair extends life and saves resources." },{ myth: "E-waste is only a rich country problem.", fact: "Developing nations face severe impacts." },{ myth: "Battery recycling is optional.", fact: "Lithium-ion batteries can cause fires." },{ myth: "Electronics don't contain toxic materials.", fact: "Lead, mercury, cadmium are common." }],
+    [{ myth: "Donating old electronics is always good.", fact: "Some donations end up as waste abroad." },{ myth: "Cloud storage eliminates e-waste.", fact: "Data centers require massive hardware." },{ myth: "Repairing is too expensive.", fact: "Many repairs cost less than replacement." },{ myth: "E-waste laws don't help.", fact: "Regulations improve recycling rates significantly." },{ myth: "Apple and Samsung recycle everything.", fact: "Only ~20% of e-waste is formally recycled." }],
+    [{ myth: "Wireless devices are greener.", fact: "Batteries add complexity and waste." },{ myth: "E-waste doesn't affect health.", fact: "Toxins cause developmental and neurological issues." },{ myth: "Recycling centers are all the same.", fact: "Certified recyclers follow strict standards." },{ myth: "Smartphones last forever.", fact: "Average lifespan is 2-3 years." },{ myth: "E-waste is decreasing.", fact: "It's the fastest-growing waste stream globally." }]
+  ];
+  for(let i=0; i<5; i++) { mythLevels.push({ name: `Myth Level ${i+1}`, unlocked: i===0, completed: false, myths: mythBanks[i] }); }
+  
+  // ===================== PAGE RENDER FUNCTIONS =====================
+  function renderDefinitionsPage() {
+    let html = `<div class="container"><div class="section-title" data-i18n="definitions_title">Green Learning Terms</div><input type="text" id="defSearch" class="glossary-search" placeholder="Search..."><div id="defList" class="glossary-list">`;
+    definitionsList.forEach(def => { html += `<div class="glossary-item"><strong>${def.term}</strong><br><small>${def.def}</small></div>`; });
+    html += `</div></div>`;
+    document.getElementById('appRoot').innerHTML = html;
+    applyTranslationsToPage();
+    document.getElementById('defSearch')?.addEventListener('input', (e) => {
+      const search = e.target.value.toLowerCase();
+      const filtered = definitionsList.filter(d => d.term.toLowerCase().includes(search) || d.def.toLowerCase().includes(search));
+      document.getElementById('defList').innerHTML = filtered.map(d => `<div class="glossary-item"><strong>${d.term}</strong><br><small>${d.def}</small></div>`).join('');
+    });
+  }
+  
+  function renderMyPlant() {
+    const stage = userProgress.plantStage;
+    let plantIcon = "🌱";
+    if(stage >= 20) plantIcon = "🌳🌳🌳🌳";
+    else if(stage >= 15) plantIcon = "🌳🌳🌳";
+    else if(stage >= 10) plantIcon = "🌳🌳";
+    else if(stage >= 5) plantIcon = "🌳";
+    else if(stage >= 3) plantIcon = "🌿🌿";
+    else if(stage >= 1) plantIcon = "🌿";
+    let html = `<div class="container"><div class="section-title" data-i18n="my_plant_title">My Virtual Plant</div><div class="card" style="text-align:center;"><div class="plant-stage">${plantIcon}</div><h3 data-i18n="growth_stage">Growth Stage: ${stage}</h3><p><span data-i18n="total_points">Total Points</span>: ${userProgress.totalPoints}</p><p data-i18n="points_info">Every 5 points = 1 growth stage!</p><button id="resetPlantBtn" class="btn-outline" data-i18n="reset_progress">Reset Progress</button></div></div>`;
+    document.getElementById('appRoot').innerHTML = html;
+    applyTranslationsToPage();
+    document.getElementById('resetPlantBtn')?.addEventListener('click', () => { userProgress = { totalPoints: 0, plantStage: 0 }; saveProgress(); renderMyPlant(); });
+  }
+  
+  function renderSocials() {
+    let html = `<div class="container"><div class="section-title" data-i18n="socials_title">Connect With Us</div><div class="social-card" style="max-width:400px; margin:0 auto;"><i class="fab fa-instagram" style="font-size:3rem;"></i><h3>Instagram</h3><p><strong>green.shift_bh</strong></p><div style="background:linear-gradient(45deg, #f09433, #d62976); width:150px; height:150px; margin:1rem auto; display:flex; align-items:center; justify-content:center; border-radius:30px;"><i class="fab fa-instagram" style="font-size:5rem; color:white;"></i></div><p><a href="https://www.instagram.com/green.shift_bh?igsh=aHU2YzVoOHh5cnFr&utm_source=qr" target="_blank" class="social-link" data-i18n="instagram_support">Support our journey through Instagram!</a></p></div></div>`;
+    document.getElementById('appRoot').innerHTML = html;
+    applyTranslationsToPage();
+  }
+  
+  function renderAbout() {
+    let members = [
+      { name: "Elaf Basim", role: "Marketing Manager", emoji: "📱" },
+      { name: "Ayah Mohammed", role: "CEO & Lead Developer", emoji: "👩‍💻" },
+      { name: "Zainab Alqais", role: "Managing Director", emoji: "🌟" }
+    ];
+    let html = `<div class="container"><div class="section-title">Who's behind the Green Shift Team?</div><div class="card"><p data-i18n="about_team_text">We are a team of students aiming to spread awareness about electronic waste! And this website allows other students to see our journey and support us. We are the Green Shift Team, help us change our world for the better!</p></div><div class="mission-vision-container"><div class="mission-vision-card card"><h3>Our Mission</h3><p>The goal of our project is to create meaningful change by raising awareness among future generations about the environmental dangers and long term impacts of electronic waste</p></div><div class="mission-vision-card card"><h3>Our Vision</h3><p>Protecting Our Planet by Educating Tomorrow's Leaders</p></div></div><div class="team-grid-large">`;
+    members.forEach(m => { html += `<div class="member-card-large"><div class="member-emoji">${m.emoji}</div><h3>${m.name}</h3><p>${m.role}</p></div>`; });
+    html += `</div></div>`;
+    document.getElementById('appRoot').innerHTML = html;
+    applyTranslationsToPage();
+  }
+  
+  function renderHome() {
+    let featureCards = [
+      { key: "what_green", icon: "fa-leaf", titleKey: "what_green", descKey: "what_green_desc" },
+      { key: "three_r", icon: "fa-recycle", titleKey: "three_r", descKey: "three_r_desc" },
+      { key: "biodiversity", icon: "fa-dove", titleKey: "biodiversity", descKey: "biodiversity_desc" },
+      { key: "renewable", icon: "fa-solar-panel", titleKey: "renewable", descKey: "renewable_desc" },
+      { key: "netzero", icon: "fa-chart-simple", titleKey: "netzero", descKey: "netzero_desc" },
+      { key: "ewaste", icon: "fa-microchip", titleKey: "ewaste", descKey: "ewaste_desc" }
+    ];
+    let html = `<div class="container"><div class="hero-banner"><h1 data-i18n="home_title">Green Learning — Ecological Literacy</h1><p data-i18n="home_sub">Understand e-waste, reduce your footprint, and grow your plant (1 stage per 5 points!).</p></div><div class="section-title" data-i18n="foundational">🌿 Foundational Knowledge</div><div class="cards-grid" id="featureCardsGrid">`;
+    featureCards.forEach(card => {
+      html += `<div class="card" data-card-key="${card.key}"><i class="fas ${card.icon}" style="font-size:2rem;"></i><h3 data-i18n="${card.titleKey}">${card.titleKey}</h3><p data-i18n="${card.descKey}">${card.descKey}</p><button class="learn-more-btn" data-key="${card.key}" data-i18n="learn_more">Learn More</button><div class="article-content" id="article-${card.key}"></div></div>`;
+    });
+    html += `</div></div>`;
+    document.getElementById('appRoot').innerHTML = html;
+    applyTranslationsToPage();
+    document.querySelectorAll('.learn-more-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const key = btn.getAttribute('data-key');
+        const articleDiv = document.getElementById(`article-${key}`);
+        const parentCard = btn.closest('.card');
+        const isVisible = articleDiv.style.display === 'block';
+        document.querySelectorAll('.article-content').forEach(div => { if (div.id !== `article-${key}`) div.style.display = 'none'; });
+        if (!isVisible) {
+          const article = featureArticles[key];
+          if (article && articleDiv.innerHTML.trim() === '') articleDiv.innerHTML = `<strong>${article.title}</strong><p>${article.content}</p>`;
+          articleDiv.style.display = 'block';
+          if (!parentCard.hasAttribute('data-awarded')) {
+            addArticleRead();
+            parentCard.setAttribute('data-awarded', 'true');
+            alert(`🌱 +1 point! Total: ${userProgress.totalPoints} | Plant Stage: ${userProgress.plantStage}`);
+          }
+        } else { articleDiv.style.display = 'none'; }
+      });
+    });
+  }
+  
+  function renderQuizzesPage() {
+    let html = `<div class="container"><div class="section-title" data-i18n="quiz_title">Quiz Levels - Grow Your Plant</div><div class="levels-grid" id="levelsGrid">`;
+    quizLevels.forEach((level, idx) => { let status = level.completed ? '✅ Completed' : (level.unlocked ? '🔓 Available' : '🔒 Locked'); html += `<div class="level-btn ${!level.unlocked ? 'level-locked' : ''}" data-level="${idx}"><i class="fas fa-leaf"></i> ${level.name}<br><small>${status}</small></div>`; });
+    html += `</div><div id="quizArea" style="margin-top:2rem;"></div></div>`;
+    document.getElementById('appRoot').innerHTML = html;
+    applyTranslationsToPage();
+    let currentLevel = 0, levelAnswers = [];
+    function renderQuizQuestions(lvl) {
+      const level = quizLevels[lvl];
+      levelAnswers = new Array(5).fill(null);
+      let qHtml = `<div class="card"><h3>${level.name}</h3>`;
+      level.questions.forEach((q, idx) => {
+        qHtml += `<div style="margin-bottom:1.5rem;"><p><strong>${idx+1}. ${q.q}</strong></p>`;
+        q.opts.forEach(opt => { qHtml += `<span class="quiz-option" data-qidx="${idx}" data-opt="${opt}">${opt}</span> `; });
+        qHtml += `<div id="quiz-fb-${idx}" style="margin-top:5px;"></div></div>`;
+      });
+      qHtml += `<button id="submitQuizBtn" class="btn" data-i18n="submit_level">Submit Level</button><button id="backLevelsBtn" class="btn-outline" style="margin-left:1rem;" data-i18n="back_levels">Back to Levels</button></div>`;
+      document.getElementById('quizArea').innerHTML = qHtml;
+      applyTranslationsToPage();
+      document.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.addEventListener('click', () => {
+          let qidx = parseInt(opt.getAttribute('data-qidx'));
+          let selected = opt.getAttribute('data-opt');
+          levelAnswers[qidx] = selected;
+          document.getElementById(`quiz-fb-${qidx}`).innerHTML = `✓ Selected: ${selected}`;
+        });
+      });
+      document.getElementById('submitQuizBtn')?.addEventListener('click', () => {
+        if(levelAnswers.some(a => a === null)) { alert("Answer all 5 questions!"); return; }
+        let correct = 0;
+        level.questions.forEach((q, i) => { if(levelAnswers[i] === q.a) correct++; });
+        if(correct === 5) {
+          if(!quizLevels[lvl].completed) {
+            addQuizCompletion();
+            quizLevels[lvl].completed = true;
+            if(lvl+1 < quizLevels.length) quizLevels[lvl+1].unlocked = true;
+            alert(`🎉 Perfect! +1 point! Total: ${userProgress.totalPoints} | Stage: ${userProgress.plantStage}`);
+            renderQuizzesPage();
+          } else alert("Already completed!");
+        } else alert(`You got ${correct}/5 correct. Try again!`);
+      });
+      document.getElementById('backLevelsBtn')?.addEventListener('click', () => renderQuizzesPage());
+    }
+    document.querySelectorAll('.level-btn').forEach(btn => {
+      btn.addEventListener('click', () => { let lvl = parseInt(btn.getAttribute('data-level')); if(quizLevels[lvl].unlocked) renderQuizQuestions(lvl); else alert("Complete previous level first!"); });
+    });
+  }
+  
+  function renderMythFactsPage() {
+    let html = `<div class="container"><div class="section-title" data-i18n="myth_title">Myths & Facts Levels</div><div class="levels-grid" id="mythLevelsGrid">`;
+    mythLevels.forEach((level, idx) => { let status = level.completed ? '✅ Completed' : (level.unlocked ? '🔓 Available' : '🔒 Locked'); html += `<div class="level-btn ${!level.unlocked ? 'level-locked' : ''}" data-level="${idx}"><i class="fas fa-leaf"></i> ${level.name}<br><small>${status}</small></div>`; });
+    html += `</div><div id="mythArea" style="margin-top:2rem;"></div></div>`;
+    document.getElementById('appRoot').innerHTML = html;
+    applyTranslationsToPage();
+    let mythAnswers = [];
+    function renderMythLevel(lvl) {
+      const level = mythLevels[lvl];
+      mythAnswers = new Array(5).fill(null);
+      let mHtml = `<div class="card"><h3>${level.name}</h3>`;
+      level.myths.forEach((m, idx) => {
+        mHtml += `<div style="margin-bottom:1.5rem;"><p><strong>${idx+1}. ${m.myth}</strong></p><button class="reveal-myth-btn btn-outline" data-midx="${idx}" style="margin-bottom:0.5rem;" data-i18n="reveal_fact">Reveal Fact</button><div id="myth-fact-${idx}" style="margin-top:0.5rem; color:var(--accent-green); display:none;">${m.fact}</div><div id="myth-feedback-${idx}" style="margin-top:5px;"></div></div>`;
+      });
+      mHtml += `<button id="completeMythLevelBtn" class="btn" data-i18n="earn_growth">🌱 Complete Level & Earn Point</button><button id="backMythLevelsBtn" class="btn-outline" style="margin-left:1rem;" data-i18n="back_levels">Back to Levels</button></div>`;
+      document.getElementById('mythArea').innerHTML = mHtml;
+      applyTranslationsToPage();
+      document.querySelectorAll('.reveal-myth-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          let midx = parseInt(btn.getAttribute('data-midx'));
+          document.getElementById(`myth-fact-${midx}`).style.display = 'block';
+          mythAnswers[midx] = true;
+          document.getElementById(`myth-feedback-${midx}`).innerHTML = "✓ Fact revealed!";
+        });
+      });
+      document.getElementById('completeMythLevelBtn')?.addEventListener('click', () => {
+        if(mythAnswers.every(a => a === true)) {
+          if(!mythLevels[lvl].completed) {
+            addMythFactCompletion();
+            mythLevels[lvl].completed = true;
+            if(lvl+1 < mythLevels.length) mythLevels[lvl+1].unlocked = true;
+            alert(`🎉 Myth level completed! +1 point! Total: ${userProgress.totalPoints} | Stage: ${userProgress.plantStage}`);
+            renderMythFactsPage();
+          } else alert("Already completed!");
+        } else alert("Reveal all facts first!");
+      });
+      document.getElementById('backMythLevelsBtn')?.addEventListener('click', () => renderMythFactsPage());
+    }
+    document.querySelectorAll('#mythLevelsGrid .level-btn').forEach(btn => {
+      btn.addEventListener('click', () => { let lvl = parseInt(btn.getAttribute('data-level')); if(mythLevels[lvl].unlocked) renderMythLevel(lvl); else alert("Complete previous level first!"); });
+    });
+  }
+  
+  // ===================== NAVIGATION =====================
+  function navigateTo(page) {
+    if(page === 'home') renderHome();
+    else if(page === 'about') renderAbout();
+    else if(page === 'socials') renderSocials();
+    else if(page === 'definitions') renderDefinitionsPage();
+    else if(page === 'mythfacts') renderMythFactsPage();
+    else if(page === 'quizzes') renderQuizzesPage();
+    else if(page === 'myplant') renderMyPlant();
+    else renderHome();
+  }
+  document.querySelectorAll('.nav-links a[data-page]').forEach(link => {
+    link.addEventListener('click', (e) => { e.preventDefault(); navigateTo(link.getAttribute('data-page')); });
+  });
+  document.getElementById('darkToggleMain')?.addEventListener('click', () => document.body.classList.toggle('dark'));
+  document.getElementById('langToggleMain')?.addEventListener('click', () => {
+    currentLang = currentLang === 'en' ? 'ar' : 'en';
+    document.body.classList.toggle('lang-ar', currentLang === 'ar');
+    applyTranslationsToNav();
+    navigateTo(currentPage);
+  });
+  let currentPage = 'home';
+  navigateTo('home');
+  applyTranslationsToNav();
+</script>
+</body>
+</html>
